@@ -122,6 +122,10 @@ def main():
                    longitude=120)
     check("她 2020 离婚（合婚）", E.rank(her2, 2020, "离婚", "流年", partner=his) >= 0.8, True)
 
+    # r11：父丧候选年 1988 应排最高，1989 应排除；丧判据按流年命宫入本命父母＋丧星
+    check("1988 父丧分位", E.rank(her2, 1988, "丧", "流年") >= 0.9, True)
+    check("1989 排除", E.rank(her2, 1989, "丧", "流年") <= 0.3, True)
+
     if FAIL:
         print("FAILED %d" % len(FAIL))
         for f in FAIL:
